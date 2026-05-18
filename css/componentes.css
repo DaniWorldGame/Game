@@ -1,0 +1,716 @@
+﻿/* --- BOTONES DEL MENÚ LATERAL (AMARILLOS) --- */
+.btn-menu {
+    background-color: #ffcc00;
+    color: #000;
+    border: 4px solid #000;
+    border-radius: 4px;
+    padding: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: inset -4px -4px 0px #b89300;
+    /* Agregamos transiciones para el color y el movimiento */
+    transition: background-color 0.2s, transform 0.1s, box-shadow 0.1s;
+}
+
+/* Efecto hover mejorado */
+.btn-menu:hover {
+    background-color: #ffe066;
+    transform: translateY(-2px); /* El botón sube un poquito al pasar el mouse */
+    box-shadow: inset -4px -6px 0px #b89300;
+}
+
+/* Cuando se presiona o está activo */
+.btn-menu:active, .btn-menu.activo {
+    transform: translate(2px, 2px); /* Se hunde */
+    box-shadow: inset 2px 2px 0px #b89300;
+}
+
+.btn-menu:hover {
+    background-color: #ffe066;
+}
+
+.btn-menu:active, .btn-menu.activo {
+    transform: translate(2px, 2px);
+    box-shadow: inset 2px 2px 0px #b89300;
+}
+
+/* --- PANELES CON CONTENEDOR GRIS (AHORA CON TRANSPARENCIA) --- */
+.panel-gris {
+    background-color: rgba(176, 176, 176, 0.88); /* 88% de opacidad para ver el fondo */
+    backdrop-filter: blur(4px); /* Suave efecto de desenfoque de fondo en navegadores modernos */
+    border: 4px solid #000;
+    border-radius: 25px;
+    padding: 20px;
+    box-shadow: inset -4px -4px 0px rgba(0, 0, 0, 0.25);
+}
+
+/* Panel Superior de Selección */
+.selector-versiones {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 180px;
+}
+
+.columna-seleccion {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.columna-seleccion h2 {
+    font-size: 16px;
+    color: #333;
+}
+
+.linea-divisoria {
+    width: 4px;
+    height: 100%;
+    background-color: #000;
+}
+
+/* Menús Desplegables */
+.selector-desplegable {
+    width: 80%;
+    padding: 8px;
+    font-size: 16px;
+    border: 3px solid #000;
+    background-color: #fff;
+    font-weight: bold;
+}
+
+/* --- BOTONES DE ACCIÓN (SELECCIONAR) --- */
+.btn-accion {
+    padding: 8px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border: 3px solid #000;
+    cursor: pointer;
+}
+
+.btn-accion.gris {
+    background-color: #7a7a7a;
+    color: #333;
+}
+
+.btn-accion.verde {
+    background-color: #a2e500;
+    color: #000;
+    box-shadow: inset -3px -3px 0px #6d9c00;
+}
+
+/* --- VENTANA DE JUEGO INFERIOR --- */
+.ventana-juego {
+    flex-grow: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn-cerrar {
+    position: absolute;
+    top: -4px;
+    right: 20px;
+    background-color: #e53935;
+    color: white;
+    border: 3px solid #000;
+    border-radius: 5px;
+    font-weight: bold;
+    padding: 2px 8px;
+    cursor: pointer;
+}
+
+.titulo-juego {
+    font-size: 20px;
+    color: #222;
+}
+
+.pregunta-juego {
+    font-size: 16px;
+    color: #444;
+}
+
+.opciones-reproduccion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 50%;
+}
+
+/* Botones Verdes Largos */
+.btn-jugar {
+    background-color: #a2e500;
+    color: #000;
+    border: 3px solid #000;
+    border-radius: 15px;
+    padding: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: inset -3px -3px 0px #6d9c00;
+}
+
+.btn-jugar:hover {
+    background-color: #bfff2e;
+}
+
+.pie-juego {
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+/* --- ICONOS DE LA BARRA INFERIOR --- */
+.btn-icono {
+    width: 45px;
+    height: 45px;
+    border: 3px solid #000;
+    border-radius: 8px;
+    cursor: pointer;
+    background-size: 75%; /* Ajusta este porcentaje si quieres el icono más grande o chico dentro del botón */
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: transform 0.1s, background-color 0.2s;
+}
+
+.btn-icono:hover {
+    transform: scale(1.1); /* Efecto de agrandado suave al pasar el mouse */
+}
+
+/* Cargamos tus PNGs sobre los colores de fondo de tu captura */
+.btn-icono.tuerca { 
+    background-color: #5cb85c; 
+    background-image: url('../assets/iconos/configuracion.png'); 
+}
+
+.btn-icono.tienda { 
+    background-color: #d19b4c; 
+    background-image: url('../assets/iconos/tienda.png'); 
+}
+
+.btn-icono.misiones { 
+    background-color: #fff; 
+    background-image: url('../assets/iconos/misiones.png'); 
+}
+
+/* Imagen de Perfil de Usuario */
+.avatar-placeholder {
+    width: 40px;
+    height: 40px;
+    background-color: #00bcd4;
+    background-image: url('../assets/iconos/usuario.png');
+    background-size: cover;
+    background-position: center;
+    border: 3px solid #000;
+    border-radius: 50%;
+}
+
+/* ==========================================================================
+   ESTILOS ADICIONALES PARA EL SISTEMA DE NAVEGACIÓN (FASE 2)
+   ========================================================================== */
+
+/* Control de visibilidad de secciones */
+.seccion-contenido {
+    display: none;
+    flex-direction: column;
+    gap: 20px;
+    height: 100%;
+}
+
+.seccion-contenido.activa {
+    display: flex;
+    /* Llamamos a la animación: dura 0.4 segundos, es fluida y mantiene el estado final */
+    animation: aparecerSeccion 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* --- DISEÑO DE SECCIÓN PERSONAJES --- */
+.grid-personajes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 10px;
+}
+
+.tarjeta-personaje {
+    background-color: #b0b0b0;
+    border: 4px solid #000;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    box-shadow: inset -4px -4px 0px #7a7a7a;
+}
+
+.tarjeta-personaje img {
+    width: 100%;
+    height: auto;
+    max-height: 200px;
+    object-fit: contain;
+    background-color: #dedede;
+    border: 3px solid #000;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.nombre-personaje {
+    font-size: 18px;
+    color: #000;
+    text-align: center;
+}
+
+/* --- DISEÑO DE DOS COLUMNAS (CONTROLES Y VERSIONES) --- */
+.contenedor-dos-columnas {
+    display: flex;
+    gap: 20px;
+    flex-grow: 1;
+}
+
+.columna-control, .columna-version {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+}
+
+.columna-control h2, .columna-version h2 {
+    font-size: 18px;
+    border-bottom: 3px solid #000;
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+}
+
+.lista-controles {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.lista-controles li {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* --- BLOQUES DE VERSIONES --- */
+.bloque-version {
+    background-color: #c2c2c2;
+    border: 3px solid #000;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.bloque-version h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+    color: #111;
+}
+
+.bloque-version p {
+    font-size: 13px;
+    font-family: sans-serif; /* Cambiamos a fuente normal para que la descripción sea legible */
+    font-weight: bold;
+    color: #333;
+}
+
+/* --- SECCIÓN SÍGUENOS --- */
+.contenedor-centrado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    padding: 40px;
+}
+
+.subtitulo-redes {
+    font-size: 18px;
+    text-align: center;
+}
+
+.lista-redes {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 60%;
+}
+
+.btn-red {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    border: 3px solid #000;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 16px;
+    text-decoration: none;
+    text-shadow: 2px 2px 0px #000;
+    box-shadow: inset -4px -4px 0px rgba(0,0,0,0.3);
+    transition: transform 0.1s;
+}
+
+.btn-red:active { transform: translate(2px,2px); }
+.youtube { background-color: #ff0000; }
+.tiktok { background-color: #010101; }
+.twitter-x { background-color: #1da1f2; }
+
+/* --- SECCIÓN ACERCA DE --- */
+.contenedor-texto-largo {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contenedor-texto-largo p {
+    font-size: 16px;
+    font-family: sans-serif;
+    font-weight: bold;
+    line-height: 1.6;
+    color: #222;
+}
+
+.destacado-acerca {
+    font-family: 'Arial Black', sans-serif !important;
+    font-size: 22px !important;
+    color: #ffcc00 !important;
+    text-shadow: 2px 2px 0px #000;
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* --- SECCIÓN CRÉDITOS --- */
+.contenedor-creditos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 50px;
+    width: 60%;
+    margin: 0 auto;
+}
+
+.rol-credito {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.puesto {
+    font-size: 14px;
+    color: #555;
+}
+
+.nombre {
+    font-size: 24px;
+    color: #000;
+    text-shadow: 1px 1px 0px #fff;
+}
+
+.linea-divisoria-h {
+    width: 80%;
+    height: 3px;
+    background-color: #000;
+}
+
+/* --- ANIMACIÓN DE TRANSICIÓN --- */
+@keyframes aparecerSeccion {
+    from {
+        opacity: 0;
+        transform: translateY(20px); /* Empieza 20 píxeles más abajo */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0); /* Termina en su posición original */
+    }
+}
+
+/* ==========================================================================
+   FASE 3: VENTANA RETRO ESTILO WINDOWS (GAME PLAYER)
+   ========================================================================== */
+
+#contenido-jugar-normal {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    height: 100%;
+}
+
+.windows-window {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    background-color: #ced0cf; /* Gris clásico de sistemas retro */
+    border: 3px solid #fff;
+    box-shadow: inset -2px -2px 0px #000, inset 2px 2px 0px #fff, 4px 4px 10px rgba(0,0,0,0.4);
+    border-radius: 4px;
+    overflow: hidden;
+    animation: aparecerSeccion 0.3s ease-out forwards;
+}
+
+.windows-title-bar {
+    background: linear-gradient(90deg, #0058e6, #3a93ff); /* Azul clásico degradado de Windows XP */
+    padding: 6px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    font-family: 'Tahoma', 'Arial', sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    border-bottom: 2px solid #003399;
+}
+
+.windows-close-btn {
+    background-color: #e53935;
+    color: white;
+    border: 2px solid #fff;
+    box-shadow: 1px 1px 2px #000;
+    font-weight: bold;
+    font-size: 11px;
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+}
+
+.windows-close-btn:active {
+    box-shadow: inset 1px 1px 1px #000;
+    transform: translate(1px, 1px);
+}
+
+.windows-window-body {
+    flex-grow: 1;
+    padding: 6px;
+    background-color: #1a1a1a; /* Fondo oscuro exterior por si el juego no escala completo */
+    display: flex;
+}
+
+#iframe-juego {
+    width: 100%;
+    height: 100%;
+    border: 3px solid #000;
+    background-color: #fff; /* Fondo interno del lienzo de juego */
+}
+
+/* ==========================================================================
+   FASE 3.5: FICHA COMPLETA DE DETALLES DE PERSONAJES
+   ========================================================================== */
+
+.tarjeta-personaje {
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.tarjeta-personaje:hover {
+    transform: scale(1.05);
+    background-color: rgba(255, 204, 0, 0.3); /* Destello amarillo al pasar el mouse */
+}
+
+.detalle-personaje {
+    position: relative;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    animation: aparecerSeccion 0.3s ease-out forwards;
+}
+
+.btn-cerrar-ficha {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    background-color: #ffcc00;
+    color: #000;
+    border: 3px solid #000;
+    border-radius: 8px;
+    font-weight: bold;
+    padding: 6px 15px;
+    cursor: pointer;
+    box-shadow: inset -2px -2px 0px #b89300;
+}
+
+.btn-cerrar-ficha:active {
+    transform: translate(1px, 1px);
+}
+
+.contenido-ficha {
+    display: flex;
+    gap: 30px;
+    margin-top: 20px;
+    height: 100%;
+    overflow-y: auto; /* Por si el texto es muy largo en pantallas chicas */
+}
+
+.columna-ficha-izq {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.columna-ficha-der {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#ficha-nombre {
+    font-size: 26px;
+    color: #000;
+    border-bottom: 4px solid #000;
+    padding-bottom: 5px;
+}
+
+.ficha-edad {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.ficha-block h3 {
+    font-size: 16px;
+    color: #111;
+    margin-bottom: 8px;
+    text-decoration: underline;
+}
+
+.texto-normal {
+    font-family: sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #222;
+}
+
+.lista-detalles {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.lista-detalles li {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+/* Resaltador especial para subtítulos dentro de las listas */
+.sub-modo-titulo {
+    font-size: 14px;
+    color: #ff3b30;
+    margin-top: 5px;
+    display: block;
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   FASE 4: CONFIGURACIÓN WINDOWS, TIENDA Y MISIONES
+   ========================================================================== */
+
+/* Vinculación de variables CSS a elementos reales */
+.sidebar { background-color: var(--color-sidebar) !important; }
+.btn-menu { background-color: var(--color-botones) !important; }
+.panel-gris { background-color: var(--color-carteles) !important; color: var(--color-texto) !important; }
+.seccion-contenido h1, .seccion-contenido h2, .seccion-contenido h3, .seccion-contenido p, .seccion-contenido li { color: var(--color-texto); }
+
+/* Layout de Configuración */
+.windows-settings-layout {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+.win-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.win-card.full-width { grid-column: span 2; }
+.win-card h2 { font-size: 16px; border-bottom: 2px solid #000; padding-bottom: 4px; }
+.win-field { display: flex; flex-direction: column; gap: 4px; font-family: sans-serif; font-size: 13px; font-weight: bold;}
+.win-field input[type="text"] { padding: 6px; border: 2px solid #000; border-radius: 4px; font-size: 14px; }
+.win-field-color { display: flex; justify-content: space-between; align-items: center; font-family: sans-serif; font-size: 13px; font-weight: bold;}
+.win-field-color input[type="color"] { border: 2px solid #000; cursor: pointer; width: 40px; height: 25px; }
+
+.social-login-buttons { display: flex; gap: 10px; margin-top: 5px; }
+.btn-win-login { flex: 1; padding: 8px; border: 2px solid #000; border-radius: 4px; font-size: 11px; font-weight: bold; cursor: pointer; color: white;}
+.btn-win-login.google { background-color: #df4a32; }
+.btn-win-login.microsoft { background-color: #00a1f1; }
+
+/* Microsoft Store Layout */
+.header-tienda { display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #000; padding-bottom: 10px; }
+.billetera-orbes { background: #000; color: #ffcc00; padding: 8px 16px; border-radius: 20px; font-weight: bold; font-size: 16px; border: 2px solid #fff;}
+.grid-tienda-productos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 10px;}
+.tarjeta-producto { background: rgba(255,255,255,0.95); border: 4px solid #000; border-radius: 12px; padding: 15px; display: flex; flex-direction: column; gap: 10px; text-align: center; color: #000 !important;}
+.tarjeta-producto h3 { color: #000 !important; font-size: 16px;}
+.producto-preview { height: 100px; border: 2px solid #000; border-radius: 6px; }
+.desc-producto { font-family: sans-serif; font-size: 12px; color: #555 !important; font-weight: bold; min-height: 36px;}
+.precio-bloque { font-weight: bold; color: #111; font-size: 14px; }
+.c-cyber { background: linear-gradient(45deg, #0a0a0c, #fcee0a); }
+.c-retro { background: linear-gradient(45deg, #000, #00ff00); }
+
+.btn-comprar-tema { padding: 10px; border: 3px solid #000; border-radius: 6px; font-weight: bold; cursor: pointer; transition: transform 0.1s;}
+.btn-comprar-tema.disponible { background-color: #5cb85c; color: #fff; }
+.btn-comprar-tema.bloqueado { background-color: #d9534f; color: #fff; cursor: not-allowed; opacity: 0.6; }
+.btn-comprar-tema.adquirido { background-color: #f0ad4e; color: #fff; cursor: not-allowed; }
+
+/* Fila de Misiones */
+.contenedor-misiones-lista { display: flex; flex-direction: column; gap: 15px; }
+.fila-mision { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.15); border: 2px solid #000; padding: 15px; border-radius: 12px; }
+.info-mision h3 { font-size: 16px; margin-bottom: 3px; }
+.info-mision p { font-family: sans-serif; font-size: 13px; font-weight: bold; margin-bottom: 5px; }
+.recompensa-tag { background-color: #000; color: #ffcc00; padding: 3px 8px; border-radius: 10px; font-size: 12px; font-weight: bold;}
+.btn-mision-status { padding: 10px 15px; font-weight: bold; border: 3px solid #000; border-radius: 6px; cursor: pointer; min-width: 130px;}
+.btn-mision-status.pendiente { background-color: #777; color: #ccc; cursor: not-allowed; }
+.btn-mision-status.reclamar { background-color: #ffcc00; color: #000; }
+.btn-mision-status.completada { background-color: #5cb85c; color: #fff; cursor: not-allowed; }
+
+/* Temas configurados listado */
+.item-tema-unlocked { display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.08); padding: 8px 15px; border: 2px solid #000; border-radius: 6px; margin-top: 5px; font-family: sans-serif; font-size: 13px;}
+.btn-equipar { padding: 4px 10px !important; font-size: 12px !important; margin: 0;}
+
+/* Animación Brillo Reclamación */
+@keyframes brillo { 0% { opacity: 0.8; } 50% { opacity: 1; background-color: #ffe066; } 100% { opacity: 0.8; } }
+.anim-brillo { animation: brillo 1.5s infinite; }
+
+/* Filtro de desenfoque configurable desde JS */
+:root {
+    --efecto-blur: blur(4px);
+}
+
+.panel-gris {
+    backdrop-filter: var(--efecto-blur) !important;
+    transition: background-color 0.2s, backdrop-filter 0.2s;
+}
+
+/* Nuevas vistas previas de la tienda */
+.c-minecraft { background: linear-gradient(45deg, #5c8e32, #866043); }
+.c-vapor { background: linear-gradient(45deg, #ff71ce, #01cdfe); }
+
+/* Ajustes finos de inputs de configuración */
+.win-field-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    border-bottom: 2px dashed rgba(0,0,0,0.15);
+    padding-bottom: 10px;
+}
+.win-field-checkbox input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}

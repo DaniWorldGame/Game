@@ -1,0 +1,461 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dani World Oficial</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+
+    <div class="launcher-container">
+        
+        <aside class="sidebar">
+            <div class="logo-container">
+                <img src="assets/logo.png" alt="Dani World" class="logo-img">
+            </div>
+            
+            <nav class="menu-navegacion">
+                <button class="btn-menu activo" data-seccion="jugar">JUGAR</button>
+                <button class="btn-menu" data-seccion="personajes">PERSONAJES</button>
+                <button class="btn-menu" data-seccion="controles">CONTROLES</button>
+                <button class="btn-menu" data-seccion="versiones">VERSIONES</button>
+                <button class="btn-menu" data-seccion="siguenos">SIGUENOS</button>
+                <button class="btn-menu" data-seccion="acerca">ACERCA DE</button>
+                <button class="btn-menu" data-seccion="creditos">CREDITOS</button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="iconos-inferiores">
+                 <button class="btn-icono tuerca" data-seccion="configuracion" title="Configuración"></button>
+                 <button class="btn-icono tienda" data-seccion="tienda" title="Tienda"></button>
+                 <button class="btn-icono misiones" data-seccion="misiones" title="Misiones"></button>
+                </div>
+                <div class="usuario-seccion">
+                    <div class="avatar-placeholder"></div>
+                    <span>USUARIO</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="contenido-principal">
+            
+            <section id="sec-jugar" class="seccion-contenido activa">
+                
+                <div id="contenido-jugar-normal">
+                    <h1 class="titulo-seccion">JUGAR: VERSIONES Y PORTS</h1>
+                    
+                    <div class="panel-gris selector-versiones">
+                        <div class="columna-seleccion">
+                            <h2>DANI WORLD PARA PC</h2>
+                            <select id="select-pc" class="selector-desplegable">
+                                <option value="">SELECCIONAR?</option>
+                                <option value="pc-1.2">Alpha V0.0.0 Build 1.2</option>
+                                <option value="pc-1.3">Alpha V0.0.0 Build 1.3</option>
+                                <option value="pc-1.4" disabled>Alpha Build 1.4 (En proceso)</option>
+                            </select>
+                            <button id="btn-select-pc" class="btn-accion gris" disabled>SELECCIONAR</button>
+                        </div>
+                        
+                        <div class="linea-divisoria"></div>
+
+                        <div class="columna-seleccion">
+                            <h2>DANI WORLD MOBILE</h2>
+                            <select id="select-mobile" class="selector-desplegable">
+                                <option value="">SELECCIONAR?</option>
+                                <option value="mobile-1.3">V0.0.0 BUILD 1.3</option>
+                            </select>
+                            <button id="btn-select-mobile" class="btn-accion gris" disabled>SELECCIONAR</button>
+                        </div>
+                    </div>
+
+                    <div id="modal-juego" class="panel-gris ventana-juego" style="display: none;">
+                        <button class="btn-cerrar">X</button>
+                        <h3 class="titulo-juego">DANI WORLD</h3>
+                        <p class="pregunta-juego">¿COMO DESEAS JUGAR?</p>
+                        <div class="opciones-reproduccion">
+                            <button id="btn-opcion-pagina" class="btn-jugar">EN LA PAGINA</button>
+                            <button id="btn-opcion-pestana" class="btn-jugar">EN ESTA PESTAÑA</button>
+                            <button id="btn-opcion-otra" class="btn-jugar">EN OTRA PESTAÑA</button>
+                        </div>
+                        <div class="pie-juego">¡DISFRUTA JUGANDO DANI WORLD!</div>
+                    </div>
+                </div>
+
+                <div id="retro-window-juego" class="windows-window" style="display: none;">
+                    <div class="windows-title-bar">
+                        <span id="titulo-retro">Dani World Player</span>
+                        <button id="btn-cerrar-retro" class="windows-close-btn">X</button>
+                    </div>
+                    <div class="windows-window-body">
+                        <iframe id="iframe-juego" src="" frameborder="0"></iframe>
+                    </div>
+                </div>
+
+            </section>
+
+            <section id="sec-personajes" class="seccion-contenido">
+                <h1 class="titulo-seccion">PERSONAJES</h1>
+                
+                <div id="lista-personajes-grid" class="grid-personajes">
+                    <div class="tarjeta-personaje" data-id="dani">
+                        <img src="assets/personajes/dani.png" alt="Dani">
+                        <div class="nombre-personaje">DANI</div>
+                    </div>
+                    <div class="tarjeta-personaje" data-id="edgar">
+                        <img src="assets/personajes/edgar.png" alt="Edgar">
+                        <div class="nombre-personaje">EDGAR</div>
+                    </div>
+                    <div class="tarjeta-personaje" data-id="jexsus">
+                        <img src="assets/personajes/jexsus.png" alt="Jexsus">
+                        <div class="nombre-personaje">JEXSUS</div>
+                    </div>
+                    <div class="tarjeta-personaje" data-id="samago">
+                        <img src="assets/personajes/samago.png" alt="Samago">
+                        <div class="nombre-personaje">SAMAGO</div>
+                    </div>
+                </div>
+
+                <div id="ficha-personaje" class="panel-gris detalle-personaje" style="display: none;">
+                    <button id="btn-volver-personajes" class="btn-jugar" style="background-color: #e74c3c; padding: 8px 15px;">
+    ⬅ VOLVER A LA LISTA
+</button>
+                    
+                    <div class="contenido-ficha">
+                        <div class="columna-ficha-izq">
+                            <h2 id="ficha-nombre">NOMBRE</h2>
+                            <p class="ficha-edad">EDAD: <span id="ficha-edad">-</span></p>
+                            <div class="ficha-block">
+                                <h3>HISTORIA</h3>
+                                <p id="ficha-historia" class="texto-normal"></p>
+                            </div>
+                        </div>
+                        
+                        <div class="columna-ficha-der">
+                            <div class="ficha-block">
+                                <h3>PASIVAS</h3>
+                                <ul id="ficha-pasivas" class="lista-detalles"></ul>
+                            </div>
+                            <div class="ficha-block">
+                                <h3>HABILIDADES</h3>
+                                <ul id="ficha-habilidades" class="lista-detalles"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-controles" class="seccion-contenido">
+                <h1 class="titulo-seccion">CONTROLES DE JUEGO</h1>
+                <div class="contenedor-dos-columnas">
+                    <div class="panel-gris columna-control">
+                        <h2>CONTROLES PC ⌨️</h2>
+                        <ul class="lista-controles">
+                            <li><strong>AVANZAR:</strong> A, D / Flecha Izquierda y Derecha</li>
+                            <li><strong>AGACHARSE:</strong> S / Flecha Abajo</li>
+                            <li><strong>MIRAR ARRIBA:</strong> W / Flecha Arriba (Al estar quieto)</li>
+                            <li><strong>GOLPEAR:</strong> Z / L</li>
+                            <li><strong>SALTAR:</strong> W / Espacio / Flecha Arriba</li>
+                            <li><strong>HABILIDADES:</strong> X, C, v / K, I, O</li>
+                        </ul>
+                    </div>
+                    <div class="panel-gris columna-control">
+                        <h2>CONTROLES MOBILE 📱</h2>
+                        <ul class="lista-controles">
+                            <li><strong>D-PAD VIRTUAL:</strong> Permite AVANZAR, AGACHARSE y MIRAR ARRIBA.</li>
+                            <li><strong>BOTON DE SALTO:</strong> Permite al jugador saltar.</li>
+                            <li><strong>BOTON DE GOLPE:</strong> Permite golpear (Cooldown bajo).</li>
+                            <li><strong>HABILIDADES:</strong> Al oprimir cualquier habilidad esta se activará.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-versiones" class="seccion-contenido">
+                <h1 class="titulo-seccion">HISTORIAL DE VERSIONES</h1>
+                <div class="contenedor-dos-columnas">
+                    <div class="panel-gris columna-version">
+                        <h2>VERSIONES PC</h2>
+                        <div class="bloque-version">
+                            <h3>Alpha V0.0.0 Build 1.2</h3>
+                            <p>Esta versión trae los movimientos básicos de Dani, además de tener un mundo limitado, básicamente un test de movimiento. ¿Nada mal para ser la primera build, verdad?</p>
+                        </div>
+                        <div class="bloque-version">
+                            <h3>Alpha V0.0.0 Build 1.3</h3>
+                            <p>En esta versión por fin agregué un nivel, aunque el pobre está mal hecho, contiene Bugs, caídas al vacío que no te hacen respawnear y bloques mal colocados. Pero ¡oye, un nivel es un nivel!</p>
+                        </div>
+                    </div>
+                    <div class="panel-gris columna-version">
+                        <h2>VERSIONES MOBILE</h2>
+                        <div class="bloque-version">
+                            <h3>Alpha V0.0.0 Build 1.3</h3>
+                            <p>El primer port en celulares, es lo mismo que la versión de PC, pero tiene un D-Pad y Botones de Móviles, espero que esto sea mejor...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-siguenos" class="seccion-contenido">
+                <h1 class="titulo-seccion">REDES SOCIALES</h1>
+                <div class="panel-gris contenedor-centrado">
+                    <p class="subtitulo-redes">¡SIGUEME PARA TENER MAS SOBRE DANI WORLD!</p>
+                    <div class="lista-redes">
+                        <a href="https://www.youtube.com/@DaniWorldAnimaciones" target="_blank" class="btn-red youtube">YOUTUBE</a>
+                        <a href="https://tiktok.com/@dani.world17?lang=es" target="_blank" class="btn-red tiktok">TIKTOK</a>
+                        <a href="https://x.com/DaniWorld2023" target="_blank" class="btn-red twitter-x">X (TWITTER)</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-acerca" class="seccion-contenido">
+                <h1 class="titulo-seccion">ACERCA DE DANI WORLD</h1>
+                <div class="panel-gris contenedor-texto-largo">
+                    <p>Hola, quiero decirte todo acerca de Dani World. Este proyecto nació por mi personaje, Dani, el nombre de él nació por una contraseña de Windows (que es Dani2020) en ese momento quise hacerme el YouTuber junto a mi hermana, pero luego quise hacer un videojuego en 2D para ser reconocido, literalmente pensé hacerlo para Nintendo Switch y Xbox, ahora quiero dar ese paso.</p>
+                    <p class="destacado-acerca">¡VAMOS A HACER DANI WORLD REALIDAD!</p>
+                </div>
+            </section>
+
+            <section id="sec-creditos" class="seccion-contenido">
+                <h1 class="titulo-seccion">CREDITOS DEL PROYECTO</h1>
+                <div class="panel-gris contenedor-creditos">
+                    <div class="rol-credito">
+                        <span class="puesto">DIRECTOR</span>
+                        <span class="nombre">Dani</span>
+                    </div>
+                    <div class="linea-divisoria-h"></div>
+                    <div class="rol-credito">
+                        <span class="puesto">PROGRAMADOR</span>
+                        <span class="nombre">Gemini (Tu Asistente AI)</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-configuracion" class="seccion-contenido">
+                <h1 class="titulo-seccion">CONFIGURACIÓN DEL SISTEMA</h1>
+                <div class="windows-settings-layout">
+                    
+                    <div class="panel-gris win-card">
+                        <h2>👤 CUENTA</h2>
+                        <div class="win-field">
+                            <label>Nombre de Usuario:</label>
+                            <input type="text" id="cfg-username" value="USUARIO" maxlength="15">
+                        </div>
+                        <div class="win-field file-avatar-block">
+                            <label>Foto de Perfil:</label>
+                            <input type="file" id="cfg-avatar-input" accept="image/*">
+                        </div>
+                        <div class="panel-gris" style="padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+    <h3>🔐 VINCULAR CUENTA EXTERNA</h3>
+    <p style="font-size: 13px; color: var(--color-texto); margin-bottom: 15px; font-family: sans-serif;">
+        Inicia sesión para sincronizar automáticamente tu nombre de usuario y tu avatar de perfil.
+    </p>
+    
+    <div class="contenedor-botones-auth" style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button id="btn-login-google" class="btn-jugar" style="background-color: #ffffff; color: #1f1f1f; display: flex; align-items: center; gap: 10px; border: 1px solid #ccc; padding: 10px 15px;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Google_Favicon_2025.svg/1280px-Google_Favicon_2025.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="Google" style="width: 18px; height: 18px;">
+            Iniciar con Google
+        </button>
+
+        <button id="btn-login-microsoft" class="btn-jugar" style="background-color: #2f2f2f; color: #ffffff; display: flex; align-items: center; gap: 10px; border: 1px solid #444; padding: 10px 15px;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Microsoft_logo.svg/960px-Microsoft_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20210729021049" alt="Microsoft" style="width: 18px; height: 18px;">
+            Iniciar con Microsoft
+        </button>
+    </div>
+    
+    <p id="auth-status-txt" style="font-size: 12px; margin-top: 10px; font-family: sans-serif; color: var(--color-botones); font-weight: bold; display: none;">
+        ✔ Conectado exitosamente.
+    </p>
+</div>
+
+                    <div class="panel-gris win-card">
+                        <h2>🎨 PERSONALIZACIÓN</h2>
+                        <div class="win-field-checkbox">
+                            <input type="checkbox" id="cfg-toggle-transparencia" checked>
+                            <label for="cfg-toggle-transparencia" style="font-family: sans-serif; font-size: 13px; font-weight: bold; cursor:pointer;">
+                                Habilitar Transparencias
+                            </label>
+                        </div>
+                        <div class="win-field-color">
+                            <label>Color 1 (Barra Lateral):</label>
+                            <input type="color" id="picker-color1" value="#ffcc00">
+                        </div>
+                        <div class="win-field-color">
+                            <label>Color 2 (Botones):</label>
+                            <input type="color" id="picker-color2" value="#ffcc00">
+                        </div>
+                        <div class="win-field-color">
+                            <label>Color 3 (Paneles):</label>
+                            <input type="color" id="picker-color3" value="#b0b0b0">
+                        </div>
+                        <div class="win-field-color">
+                            <label>Color 4 (Letras):</label>
+                            <input type="color" id="picker-color4" value="#000000">
+                        </div>
+                        <div class="win-field">
+                            <label>Cambiar Fondo (URL de Imagen):</label>
+                            <input type="text" id="cfg-fondo-url" placeholder="Pega el enlace de tu imagen aquí">
+                            <button id="btn-aplicar-fondo" class="btn-jugar" style="margin-top:5px; padding:5px;">Aplicar Fondo</button>
+                        </div>
+                    </div>
+
+                    <div class="panel-gris win-card full-width">
+                        <h2>🎭 MIS TEMAS</h2>
+                        <button id="btn-tema-defecto" class="btn-jugar" style="margin-bottom: 10px; background-color: #555; color: #fff;">
+                            🔄 Restaurar Tema Predeterminado (Dani Clásico)
+                        </button>
+                        <div id="lista-temas-propio" class="lista-temas-config">
+                            </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-tienda" class="seccion-contenido">
+                <div class="header-tienda">
+                    <h1 class="titulo-seccion">DANI WORLD STORE THEMES</h1>
+                    <div class="billetera-orbes">
+                        Mis Orbes: <span id="tienda-orbes-saldo">0</span> 🟡
+                    </div>
+                </div>
+                
+                <div class="grid-tienda-productos">
+                    <div class="tarjeta-producto" data-tema-id="tema-cyber">
+                        <div class="producto-preview c-cyber"></div>
+                        <h3>Tema Cyberpunk 2077</h3>
+                        <p class="desc-producto">Estilo neón futurista oscuro con acentos cian fluorescentes.</p>
+                        <div class="precio-bloque">Precio: 100 Orbes 🟡</div>
+                        <button class="btn-comprar-tema" data-precio="100" data-tema-id="tema-cyber">COMPRAR</button>
+                    </div>
+
+                    <div class="tarjeta-producto" data-tema-id="tema-retro">
+                        <div class="producto-preview c-retro"></div>
+                        <h3>Tema Hacker Matrix</h3>
+                        <p class="desc-producto">Lleva tu interfaz al clásico verde terminal de comandos digital.</p>
+                        <div class="precio-bloque">Precio: 150 Orbes 🟡</div>
+                        <button class="btn-comprar-tema" data-precio="150" data-tema-id="tema-retro">COMPRAR</button>
+                    </div>
+
+                    <div class="tarjeta-producto" data-tema-id="tema-minecraft">
+                        <div class="producto-preview c-minecraft"></div>
+                        <h3>Tema Crafting Pixel</h3>
+                        <p class="desc-producto">Inspirado en bloques de tierra y pasto con fuentes pixeladas.</p>
+                        <div class="precio-bloque">Precio: 200 Orbes 🟡</div>
+                        <button class="btn-comprar-tema" data-precio="200" data-tema-id="tema-minecraft">COMPRAR</button>
+                    </div>
+
+                    <div class="tarjeta-producto" data-tema-id="tema-vapor">
+                        <div class="producto-preview c-vapor"></div>
+                        <h3>Tema Neon Vaporwave</h3>
+                        <p class="desc-producto">Estética nostálgica de los 80s con degradados rosa y morado pastel.</p>
+                        <div class="precio-bloque">Precio: 250 Orbes 🟡</div>
+                        <button class="btn-comprar-tema" data-precio="250" data-tema-id="tema-vapor">COMPRAR</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-misiones" class="seccion-contenido">
+                <h1 class="titulo-seccion">TABLÓN DE MISIONES</h1>
+                <div class="panel-gris contenedor-misiones-lista" style="max-height: 70vh; overflow-y: auto;">
+                    
+                    <div class="fila-mision" id="mision-box-1">
+                        <div class="info-mision">
+                            <h3>🎮 Probador de Bugs Alfa</h3>
+                            <p>Prueba o ejecuta la versión <strong>Alpha V0.0.0 Build 1.3 (PC)</strong> desde el panel JUGAR.</p>
+                            <span class="recompensa-tag">+200 Orbes 🟡</span>
+                        </div>
+                        <div class="estado-mision-accion">
+                            <button id="btn-reclamar-m1" class="btn-mision-status" disabled>PENDIENTE</button>
+                        </div>
+                    </div>
+
+                    <div class="fila-mision" id="mision-box-2">
+                        <div class="info-mision">
+                            <h3>📱 Dani en el Bolsillo</h3>
+                            <p>Abre el Port de Celulares <strong>V0.0.0 Build 1.3 Mobile</strong> para testear el rendimiento.</p>
+                            <span class="recompensa-tag">+120 Orbes 🟡</span>
+                        </div>
+                        <div class="estado-mision-accion">
+                            <button id="btn-reclamar-m2" class="btn-mision-status" disabled>PENDIENTE</button>
+                        </div>
+                    </div>
+
+                    <div class="fila-mision" id="mision-box-3">
+                        <div class="info-mision">
+                            <h3>📜 Lector de Historia</h3>
+                            <p>Visita la pestaña de <strong>Créditos</strong> para conocer el equipo detrás del Lore.</p>
+                            <span class="recompensa-tag">+60 Orbes 🟡</span>
+                        </div>
+                        <div class="estado-mision-accion">
+                            <button id="btn-reclamar-m3" class="btn-mision-status" disabled>PENDIENTE</button>
+                        </div>
+                    </div>
+
+                    <div class="fila-mision" id="mision-box-4">
+                        <div class="info-mision">
+                            <h3>🌐 Comunidad Activa</h3>
+                            <p>Interactúa o revisa los enlaces del panel de redes de la sección <strong>Síguenos</strong>.</p>
+                            <span class="recompensa-tag">+70 Orbes 🟡</span>
+                        </div>
+                        <div class="estado-mision-accion">
+                            <button id="btn-reclamar-m4" class="btn-mision-status" disabled>PENDIENTE</button>
+                        </div>
+                    </div>
+
+                    <div class="fila-mision" id="mision-box-5">
+                        <div class="info-mision">
+                            <h3>👁️ ¿Quién es Samago?</h3>
+                            <p>Entra a la sección de <strong>Personajes</strong> y haz clic en cualquier tarjeta para leer su ficha.</p>
+                            <span class="recompensa-tag">+100 Orbes 🟡</span>
+                        </div>
+                        <div class="estado-mision-accion">
+                            <button id="btn-reclamar-m5" class="btn-mision-status" disabled>PENDIENTE</button>
+                        </div>
+                    </div>
+
+                    <div class="fila-mision" id="mision-box-6">
+                        <div class="info-mision">
+                            <h3>📐 Control Total</h3>
+                            <p>Entra a la sección de <strong>Controles</strong> para aprender el mapeo oficial de botones.</p>
+                            <span class="recompensa-tag">+70 Orbes 🟡</span>
+                        </div>
+                        <div class="estado-mision-accion">
+                            <button id="btn-reclamar-m6" class="btn-mision-status" disabled>PENDIENTE</button>
+                        </div>
+                    </div>
+
+                    <div class="fila-mision" id="mision-box-7">
+                        <div class="info-mision">
+                            <h3>🎨 Diseñador de Interfaces</h3>
+                            <p>Modifica manualmente cualquier color del sistema usando los selectores en <strong>Configuración</strong>.</p>
+                            <span class="recompensa-tag animate-pulse">+80 Orbes 🟡</span>
+                        </div>
+                        <div class="estado-mision-accion">
+                            <button id="btn-reclamar-m7" class="btn-mision-status" disabled>PENDIENTE</button>
+                        </div>
+                    </div>
+
+                    <div class="fila-mision" id="mision-box-8">
+                        <div class="info-mision">
+                            <h3>🔮 Inspector de Código</h3>
+                            <p>Activa o desactiva la casilla de <strong>Transparencias Aero</strong> en la configuración del sistema.</p>
+                            <span class="recompensa-tag">+100 Orbes 🟡</span>
+                        </div>
+                        <div class="estado-mision-accion">
+                            <button id="btn-reclamar-m8" class="btn-mision-status" disabled>PENDIENTE</button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/versiones.js"></script>
+    <script src="js/personajes.js"></script>
+    <script src="js/sistema.js"></script>
+
+</body>
+</html>
